@@ -2,6 +2,8 @@
   "expo": {
     "name": "bazinga",
     "slug": "bazinga",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "scheme": "bazinga",
+    "plugins": ["expo-router"]
   }
 }
