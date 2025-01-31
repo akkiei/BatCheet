@@ -4,6 +4,13 @@
     "slug": "bazinga",
     "version": "1.0.0",
     "scheme": "bazinga",
-    "plugins": ["expo-router"]
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "com.yourapp.identifier"
+    },
+    "android": {
+      "package": "com.yourapp.identifier"
+    },
+    "plugins": ["expo-router", "expo-asset", "expo-font"]
   }
 }

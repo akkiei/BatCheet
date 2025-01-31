@@ -1,11 +1,19 @@
 // app/(tabs)/chats/index.js
 import { Text, View, Button } from "react-native";
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import { useAuth } from "../../../src/contexts/AuthContext";
+import { useEffect } from "react";
 export default function ChatList() {
   const { user } = useAuth();
 
   console.log("Logged in user:", user);
+
+  useEffect(() => {
+    console.log("Logged in user:", user);
+    if (user == null) {
+      router.replace("/auth");
+    }
+  }, [user]);
 
   return (
     <View>

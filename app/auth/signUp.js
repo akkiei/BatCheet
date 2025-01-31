@@ -1,27 +1,70 @@
-// app/auth/signup.js
-import { Text, View, TextInput, Button } from "react-native";
+import { useState } from "react";
+import {
+  View,
+  Text,
+  TextInput,
+  Button,
+  Alert,
+  ActivityIndicator,
+} from "react-native";
 import { Link, useRouter } from "expo-router";
+import { useAuth } from "../../src/contexts/AuthContext";
 
 export default function Signup() {
   const router = useRouter();
+  const { signup } = useAuth();
+
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleSignup = async () => {
-    // Simulate signup and store the token
-    console.log("Signing up...");
-    
-    await AsyncStorage.setItem("userToken", "abc123");
-    // Redirect to the chats page after successful signup
-    router.replace("/chat");
+    if (!username || !password) {
+      Alert.alert("Error", "Please enter both username and password.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await signup(username, password);
+      router.replace("/chat");
+    } catch (error) {
+      Alert.alert("Signup Failed", error.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <View>
-      <Text>Sign Up</Text>
-      <TextInput placeholder="Username" />
-      <TextInput placeholder="Email" />
-      <TextInput placeholder="Password" secureTextEntry />
-      <Button title="Sign Up" onPress={handleSignup} />
-      <Link href="/auth">Already have an account? Login</Link>
+    <View style={{ padding: 20 }}>
+      <Text style={{ fontSize: 20, fontWeight: "bold", alignSelf: "center" }}>
+        Welcome to Bazinga!
+      </Text>
+      <TextInput
+        placeholder="Choose a username"
+        value={username}
+        onChangeText={setUsername}
+        keyboardType="default"
+        autoCapitalize="none"
+        style={{ borderWidth: 1, marginVertical: 10, padding: 8 }}
+      />
+      <TextInput
+        placeholder="Password"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+        style={{ borderWidth: 1, marginVertical: 10, padding: 8 }}
+      />
+
+      {loading ? (
+        <ActivityIndicator size="large" color="blue" />
+      ) : (
+        <Button title={"Sign Up"} onPress={handleSignup} disabled={loading} />
+      )}
+
+      <Link href="/auth" style={{ marginTop: 10, color: "brown" }}>
+        Already have an account? Login !!
+      </Link>
     </View>
   );
 }
