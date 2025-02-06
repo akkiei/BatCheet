@@ -18,11 +18,12 @@ export default function TabLayout() {
         options={{
           title: "Settings",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" size={size} color={'red'} />
+            <Ionicons name="settings-outline" size={size} color={"red"} />
           ),
         }}
       />
-      <Tabs.Screen name="chat/chatRoom" options={{ href: null }} />
+      <Tabs.Screen name="chat/[id]" options={{ href: null }} />
+      <Tabs.Screen name="chat/newChatRoom" options={{ href: null }} />
     </Tabs>
   );
 }

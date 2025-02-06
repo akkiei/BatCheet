@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useLayoutEffect } from "react";
 import {
   View,
   Text,
@@ -7,17 +7,23 @@ import {
   Alert,
   ActivityIndicator,
 } from "react-native";
-import { Link, useRouter } from "expo-router";
+import { Link, useRouter, useNavigation } from "expo-router";
 import { useAuth } from "../../src/contexts/AuthContext";
 
 export default function Signup() {
   const router = useRouter();
   const { signup } = useAuth();
-
+  const navigation = useNavigation();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      title: "Welcome To BatCheet",
+      headerLeft: () => true, // Hides the back button
+    });
+  }, [navigation]);
   const handleSignup = async () => {
     if (!username || !password) {
       Alert.alert("Error", "Please enter both username and password.");
@@ -38,7 +44,7 @@ export default function Signup() {
   return (
     <View style={{ padding: 20 }}>
       <Text style={{ fontSize: 20, fontWeight: "bold", alignSelf: "center" }}>
-        Welcome to Bazinga!
+        Sign Up Here!!
       </Text>
       <TextInput
         placeholder="Choose a username"
@@ -62,7 +68,7 @@ export default function Signup() {
         <Button title={"Sign Up"} onPress={handleSignup} disabled={loading} />
       )}
 
-      <Link href="/auth" style={{ marginTop: 10, color: "brown" }}>
+      <Link href="/auth" style={{ color: "brown", marginTop: 20 }}>
         Already have an account? Login !!
       </Link>
     </View>
